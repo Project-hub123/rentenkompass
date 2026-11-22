@@ -123,8 +123,8 @@ footer{max-width:1000px;margin:16px auto 0;font-size:12px;color:var(--ink2)}
 <section class="card">
   <h2><i>1</i>Du</h2>
   <div class="row">
-    <div class="f"><label for="age">Alter heute</label><div class="w"><input id="age" data-k="age" inputmode="numeric"><span>J.</span></div></div>
-    <div class="f"><label for="ret">Rente mit</label><div class="w"><input id="ret" data-k="ret" inputmode="numeric"><span>J.</span></div></div>
+    <div class="f"><label for="age">Alter heute</label><div class="w"><input id="age" data-k="age" inputmode="numeric" placeholder="z. B. 30"><span>J.</span></div></div>
+    <div class="f"><label for="ret">Rente mit</label><div class="w"><input id="ret" data-k="ret" inputmode="numeric" placeholder="z. B. 67"><span>J.</span></div></div>
     <div class="f"><label for="wish">Gewünschtes Einkommen in der Rente</label><div class="w"><input id="wish" data-k="wish" inputmode="decimal"><span>€/Mon.</span></div></div>
     <div class="f"><label for="inc">Nettoeinkommen heute</label><div class="w"><input id="inc" data-k="inc" inputmode="decimal"><span>€/Mon.</span></div></div>
   </div>
@@ -188,7 +188,8 @@ footer{max-width:1000px;margin:16px auto 0;font-size:12px;color:var(--ink2)}
 </div>
 <ul>
   <li>Ergebnisse in heutiger Kaufkraft. Das Kapital wird bis zum Planungsalter gleichmäßig aufgebraucht (3 % Rendite in der Rentenphase).</li>
-  <li>Weitere Geldanlagen wachsen mit der eingetragenen Rendite (Vorschläge sind Modellannahmen). Gesetzliche Rente: −0,3 % je Monat vor 67, +0,5 % je Monat danach. Betriebs- und Privatrente werden um die Inflation gemindert.</li>
+  <li>Weitere Geldanlagen wachsen mit der eingetragenen Rendite (Vorschläge sind Modellannahmen). Altersvorsorgedepot: Zulage 50 % auf die ersten 360 € und 25 % bis 1.800 € Jahresbeitrag, ohne Kinderzulage und Steuervorteil (Stand Nov. 2026).</li>
+  <li>Gesetzliche Rente: −0,3 % je Monat vor 67, +0,5 % je Monat danach. Betriebs- und Privatrente werden um die Inflation gemindert.</li>
   <li>Steuern und Sozialabgaben (Kranken-/Pflegeversicherung) werden pauschal als Prozentabzug von allen Renteneinkünften angesetzt, Standard 15 %. Das ist eine grobe Annahme, die tatsächliche Belastung hängt vom Einzelfall ab. Modellrechnung, keine Anlageberatung.</li>
 </ul></details>
 <details class="card" id="dat"><summary>Daten sichern / auf ein anderes Gerät übertragen</summary>
@@ -205,18 +206,19 @@ footer{max-width:1000px;margin:16px auto 0;font-size:12px;color:var(--ink2)}
 <details><summary>Warum „heutige Kaufkraft“?</summary><p>Alle Beträge sind in heutigen Euro angegeben, die Inflation (Annahme: 2 % pro Jahr) ist herausgerechnet. So kannst du sie direkt mit deinem heutigen gewünschten Einkommen vergleichen.</p></details>
 <details><summary>Wie genau ist die Rechnung?</summary><p>Es ist eine Modellrechnung. Rendite und Inflation sind Annahmen, die du unter „Annahmen“ ändern kannst. Steuern und Sozialabgaben sind nur als einstellbarer Pauschalabzug berücksichtigt, Fondskosten schon. Sie zeigt Größenordnungen, keine Prognose.</p></details>
 <details><summary>Wo werden meine Daten gespeichert?</summary><p>Nur im Browser auf diesem Gerät. Es gibt keinen Server und nichts wird übertragen. Für einen Gerätewechsel nutze „Daten sichern“ ganz unten.</p></details>
+<details><summary>Was ist das Altersvorsorgedepot?</summary><p>Ein staatlich gefördertes Depot für die private Altersvorsorge, das ab 1. Januar 2027 neue Riester-Verträge ersetzen soll. Der Staat legt auf deine Einzahlungen eine Zulage obendrauf (bis zu 540 € im Jahr). Der RentenKompass rechnet sie vereinfacht ein, ohne Kinderzulage und Steuervorteile. Bestehende Riester-Verträge trägst du als „Private Rente“ ein.</p></details>
 <details><summary>Ist das eine Anlageberatung?</summary><p>Nein. Der RentenKompass gibt Orientierung, keine Beratung. Für konkrete Entscheidungen hilft z. B. die Verbraucherzentrale oder eine Rentenberatung.</p></details>
 </dialog>
-<footer>RentenKompass · Prototyp Version 8 · Marketing-Seminar WiSe 2026/27 · Eingaben bleiben in deinem Browser.</footer>
+<footer>RentenKompass · Prototyp Version 10 · Marketing-Seminar WiSe 2026/27 · Eingaben bleiben in deinem Browser.</footer>
 
 <script>
 (function(){
 "use strict";
 var KEY="rk4",PAY=0.03,SPR=2,PLAN=90;
-var PT={tagesgeld:["Tagesgeld",2,"--c2"],sparbuch:["Sparbuch",0.5,"--c2"],festgeld:["Festgeld",2.5,"--c2"],anleihen:["Anleihen",2.5,"--c4"],aktien:["Einzelaktien",6,"--c1"],bargeld:["Girokonto / Bargeld",0,"--c3"],sonst:["Sonstiges",3,"--c5"]};
+var PT={avd:["Altersvorsorgedepot",5,"--c1"],tagesgeld:["Tagesgeld",2,"--c2"],sparbuch:["Sparbuch",0.5,"--c2"],festgeld:["Festgeld",2.5,"--c2"],anleihen:["Anleihen",2.5,"--c4"],aktien:["Einzelaktien",6,"--c1"],bargeld:["Girokonto / Bargeld",0,"--c3"],sonst:["Sonstiges",3,"--c5"]};
 var uid=function(){return"p"+Math.random().toString(36).slice(2,7)};
 var sample=function(){return{age:25,ret:67,wish:3600,inc:2000,gv:1200,bav:300,priv:200,etf:35000,spar:14500,immo:200000,kred:165000,rate:250,infl:2,rend:6,et:"welt",cost:0.2,abz:15,plan:90,oth:0,pos:[{id:"b1",t:"tagesgeld",s:14500,r:0,y:2}],demo:1,ui:0,ex:0,sr:null}};
-var blank=function(){return{age:25,ret:67,wish:0,inc:0,gv:0,bav:0,priv:0,etf:0,spar:0,immo:0,kred:0,rate:0,infl:2,rend:6,et:"welt",cost:0.2,abz:15,plan:90,oth:0,pos:[],ui:0,ex:0,sr:null}};
+var blank=function(){return{age:0,ret:0,wish:0,inc:0,gv:0,bav:0,priv:0,etf:0,spar:0,immo:0,kred:0,rate:0,infl:2,rend:6,et:"welt",cost:0.2,abz:15,plan:90,oth:0,pos:[],ui:0,ex:0,sr:null}};
 var S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(x){S=null}
 if(!S||typeof S.age!=="number")S=sample();
 if(S.abz==null)S.abz=15;
@@ -243,8 +245,9 @@ function calc(ret,ex,dr){
   return{by:by,tot:tot,w:w,gap:w-tot,score:w>0?Math.round(Math.min(tot/w,1)*100):0,capNom:capNom,capReal:capReal,n:n,defl:defl,ann:ann,nf:nf};
 }
 var NAMES=[["gv","Gesetzliche Rente","--c1"],["bav","Betriebsrente","--c4"],["priv","Private Rente","--c5"],["oth","Weitere Einkünfte","--c3"],["cap","Kapital (Geldanlagen)","--c2"]];
-function posFv(t){return(S.pos||[]).reduce(function(a,p){return a+fv(p.s||0,p.r||0,p.y||0,t)},0)}
-function posUI(){$("#pos").innerHTML=(S.pos||[]).map(function(p){var t=PT[p.t]||PT.sonst,f=function(k,l,u){return '<div class="f"><label>'+l+'</label><div class="w"><input inputmode="decimal" data-f="'+k+'" aria-label="'+t[0]+' '+l+'" value="'+show(p[k])+'"><span>'+u+'</span></div></div>'};return '<div class="blk" data-id="'+p.id+'" style="--sw:var('+t[2]+')"><div class="bh"><b>'+t[0]+'</b><button class="x" type="button" data-rm="'+p.id+'">Entfernen</button></div><div class="row">'+f("s","Aktuell","€")+f("r","Sparrate","€/Mon.")+f("y","Rendite","% p. a.")+'</div></div>'}).join("")}
+function zul(r){var y=Math.max(0,r)*12;return Math.min(y,360)*0.5+Math.max(0,Math.min(y,1800)-360)*0.25}
+function posFv(t){return(S.pos||[]).reduce(function(a,p){var r=p.r||0;return a+fv(p.s||0,p.t==="avd"?r+zul(r)/12:r,p.y||0,t)},0)}
+function posUI(){$("#pos").innerHTML=(S.pos||[]).map(function(p){var t=PT[p.t]||PT.sonst,f=function(k,l,u){return '<div class="f"><label>'+l+'</label><div class="w"><input inputmode="decimal" data-f="'+k+'" aria-label="'+t[0]+' '+l+'" value="'+show(p[k])+'"><span>'+u+'</span></div></div>'};return '<div class="blk" data-id="'+p.id+'" style="--sw:var('+t[2]+')"><div class="bh"><b>'+t[0]+'</b><button class="x" type="button" data-rm="'+p.id+'">Entfernen</button></div><div class="row">'+f("s","Aktuell","€")+f("r","Sparrate","€/Mon.")+f("y","Rendite","% p. a.")+'</div>'+(p.t==="avd"?'<div class="hint zl"></div>':'')+'</div>'}).join("")}
 function col(s){return s>=90?"var(--good)":s>=60?"var(--warn)":"var(--crit)"}
 function eff(){return S.rend-(S.cost||0)}
 var ET={welt:[6,0.2],misch:[4,0.3],anl:[2.5,0.15]};
@@ -289,10 +292,10 @@ function update(){
   $("#demo").hidden=!S.demo;$("#se").value=S.ex;$("#sr").value=sr;$("#sev").textContent="+"+eur(S.ex)+" / Mon.";$("#srv").textContent=sr+" Jahre";
   document.documentElement.style.setProperty("--st",col(a.score));
   $("#arc").style.strokeDashoffset=326.7*(1-a.score/100);
-  var ok=S.age>=18&&ret>S.age;
+  var ok=S.age>=18&&S.ret>0&&ret>S.age;
   $("#sc").textContent=a.w>0&&ok?a.score:"–";$("#tot").textContent=eur(a.tot);
   var p=$("#pill");p.hidden=false;
-  p.textContent=!ok?"Rentenalter muss über deinem Alter liegen":a.w<=0?"Gewünschtes Einkommen eintragen":a.gap>0.5?"Lücke: "+eur(a.gap)+" / Monat":"Gedeckt, +"+eur(-a.gap)+" Puffer";
+  p.textContent=!ok?(!S.age||!S.ret?"Alter und Rentenalter eintragen":"Rentenalter muss über deinem Alter liegen"):a.w<=0?"Gewünschtes Einkommen eintragen":a.gap>0.5?"Lücke: "+eur(a.gap)+" / Monat":"Gedeckt, +"+eur(-a.gap)+" Puffer";
   var sc=Math.max(a.tot,a.w,1),sg=NAMES.filter(function(x){return a.by[x[0]]>0.5}).map(function(x){return '<span class="seg" style="width:'+a.by[x[0]]/sc*100+'%;--sw:var('+x[2]+')"></span>'});
   if(a.w>0&&a.gap>0.5)sg.push('<span class="seg gap" style="width:'+a.gap/sc*100+'%"></span>');
   $("#bar").innerHTML='<div class="track">'+sg.join("")+(a.w>0?'<span class="wish" style="left:calc('+a.w/sc*100+'% - 1px)"></span>':"")+'</div><div class="hint" style="margin-top:4px">'+NAMES.filter(function(x){return a.by[x[0]]>0.5}).map(function(x){return '<span style="margin-right:12px;white-space:nowrap"><i class="dot" style="--sw:var('+x[2]+')"></i>'+x[1]+' '+eur(a.by[x[0]])+'</span>'}).join("")+'</div>';
@@ -314,6 +317,7 @@ function update(){
   $("#dn").innerHTML='<svg viewBox="0 0 120 120" role="img" aria-label="Vermögensverteilung"><circle cx="60" cy="60" r="42" fill="none" stroke="var(--in)" stroke-width="16"/><g transform="rotate(-90 60 60)">'+sg2+'</g><text x="60" y="54" text-anchor="middle" class="ax">Netto</text><text x="60" y="70" text-anchor="middle" style="font-size:'+(te.length>9?11:14)+'px;font-weight:700;fill:var(--ink)">'+te+'</text></svg>';
   $("#lg").innerHTML=parts.map(function(x){return '<span><i class="dot" style="--sw:var('+x[2]+')"></i>'+x[0]+': <b>'+eur(x[1])+'</b>'+(T>0?' ('+Math.round(x[1]/T*100)+' %)':'')+'</span>'}).join("");
   $("#etn").textContent="Rendite nach Kosten: "+eff().toLocaleString("de-DE",{maximumFractionDigits:2})+" % p. a. · Modellannahme, keine Prognose";
+  (S.pos||[]).forEach(function(p){if(p.t==="avd"){var z=document.querySelector('[data-id="'+p.id+'"] .zl');if(z)z.textContent="Staatliche Zulage: "+eur(zul(p.r||0))+" pro Jahr (50 % auf die ersten 360 €, 25 % bis 1.800 € Eigenbeitrag; Start 1.1.2027, Modellannahme)."}});
   chart(ok,ret,sr,diff);
 }
 document.addEventListener("input",function(e){var el=e.target;if(!el.dataset.k)return;S.demo=0;S[el.dataset.k]=num(el.value);if(el.dataset.k==="ret")S.sr=null;if(el.dataset.k==="rend"||el.dataset.k==="cost"){S.et="eigene";$("#et").value="eigene"}save();update()});
