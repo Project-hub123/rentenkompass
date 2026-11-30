@@ -81,6 +81,15 @@ details ul{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--ink2);dis
 .blk{border:1px solid var(--line);border-left:4px solid var(--sw);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}
 .bh{display:flex;justify-content:space-between;align-items:center}
 .x{border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}.x:hover{color:var(--crit)}
+#tr{position:fixed;z-index:150;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.6);pointer-events:none;transition:left .25s,top .25s,width .25s,height .25s}
+#tt{position:fixed;z-index:151;width:min(340px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--acc);border-radius:14px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:10px}
+#tt p{margin:0;font-size:15px;color:var(--ink)}
+#tt .tn{font-size:12px;color:var(--ink2);font-weight:600}
+#tt .tb{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#tt::after{content:"";position:absolute;left:var(--ax,50%);width:14px;height:14px;background:var(--card);border:1px solid var(--acc);transform:translateX(-50%) rotate(45deg)}
+#tt.b::after{top:-8px;border-right:0;border-bottom:0}
+#tt.a::after{bottom:-8px;border-left:0;border-top:0}
+#tt.n::after{display:none}
 .demo{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn);font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px}
 .hb{display:flex;gap:6px;flex-wrap:wrap}
 .ta{width:100%;min-height:84px;font:12px/1.4 ui-monospace,Consolas,monospace;color:var(--ink);background:var(--in);border:1px solid var(--line);border-radius:9px;padding:8px}
@@ -106,11 +115,11 @@ details.card{gap:0}
 .f select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--in);border:1px solid var(--line);border-radius:9px;padding:10px 8px}
 footer{max-width:1000px;margin:16px auto 0;font-size:12px;color:var(--ink2)}
 </style></head><body>
-<header><div class="logo" id="logo" title="Intro abspielen" style="cursor:pointer">◆ RentenKompass</div><div class="hb"><button class="btn" id="bs" type="button">Beispiel</button><button class="btn" id="bc" type="button">Leeren</button><button class="btn" id="bt" type="button" aria-label="Darstellung wechseln">◐ Auto</button><button class="btn" id="bh" type="button" aria-label="Hilfe">?</button></div></header>
+<header><div class="logo" id="logo" title="Intro abspielen" style="cursor:pointer">◆ RentenKompass</div><div class="hb"><button class="btn" id="bs" type="button">Beispiel</button><button class="btn" id="bc" type="button">Leeren</button><button class="btn" id="bt" type="button" aria-label="Darstellung wechseln">◐ Auto</button><button class="btn" id="bw" type="button">Tutorial</button><button class="btn" id="bh" type="button" aria-label="Hilfe">?</button></div></header>
 <div class="app">
 
 <section class="card hero" aria-live="polite">
-  <div class="demo" id="demo" hidden>Beispieldaten · überschreibe sie mit deinen Werten oder tippe auf „Leeren“</div>
+  <div class="demo" id="demo" hidden>Beispieldaten · überschreibe sie mit deinen Werten oder tippe auf „Leeren“. Neu hier? „Tutorial“ erklärt alles.</div>
   <div class="top">
     <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="var(--st)" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset .5s"/></svg><div class="n"><b id="sc">–</b><small>von 100</small></div></div>
     <div><div class="big" id="tot">–</div><div class="hint">pro Monat im Ruhestand (netto, heutige Kaufkraft)</div><span class="pill" id="pill"></span></div>
@@ -209,7 +218,7 @@ footer{max-width:1000px;margin:16px auto 0;font-size:12px;color:var(--ink2)}
 <details><summary>Was ist das Altersvorsorgedepot?</summary><p>Ein staatlich gefördertes Depot für die private Altersvorsorge, das ab 1. Januar 2027 neue Riester-Verträge ersetzen soll. Der Staat legt auf deine Einzahlungen eine Zulage obendrauf (bis zu 540 € im Jahr). Der RentenKompass rechnet sie vereinfacht ein, ohne Kinderzulage und Steuervorteile. Bestehende Riester-Verträge trägst du als „Private Rente“ ein.</p></details>
 <details><summary>Ist das eine Anlageberatung?</summary><p>Nein. Der RentenKompass gibt Orientierung, keine Beratung. Für konkrete Entscheidungen hilft z. B. die Verbraucherzentrale oder eine Rentenberatung.</p></details>
 </dialog>
-<footer>RentenKompass · Prototyp Version 10 · Marketing-Seminar WiSe 2026/27 · Eingaben bleiben in deinem Browser.</footer>
+<footer>RentenKompass · Prototyp Version 12 · Marketing-Seminar WiSe 2026/27 · Eingaben bleiben in deinem Browser.</footer>
 
 <script>
 (function(){
@@ -228,7 +237,7 @@ var save=function(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}};
 var $=function(q){return document.querySelector(q)};
 var nf=new Intl.NumberFormat("de-DE",{style:"currency",currency:"EUR",maximumFractionDigits:0});
 var eur=function(v){return nf.format(Math.round(v))};
-var num=function(s){s=String(s==null?"":s).trim().replace(/\s|€|%/g,"");if(s.indexOf(",")>=0)s=s.replace(/\./g,"").replace(",",".");var n=parseFloat(s);return isFinite(n)?n:0};
+var num=function(s){s=String(s==null?"":s).trim().replace(/\s|€|%/g,"");if(s.indexOf(",")>=0)s=s.replace(/\./g,"").replace(",",".");else if(/^[1-9]\d{0,2}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");var n=parseFloat(s);return isFinite(n)&&n>0?n:0};
 var show=function(v){return v?String(v).replace(".",","):""};
 var cl=function(v,a,b){return Math.min(b,Math.max(a,v))};
 function fv(st,r,pct,y){var q=pct/100,rm=Math.pow(1+q,1/12)-1,m=y*12;return st*Math.pow(1+q,y)+(rm===0?r*m:r*(Math.pow(1+rm,m)-1)/rm)}
@@ -361,6 +370,37 @@ document.addEventListener("input",function(e){var el=e.target,f=el.dataset.f,b=e
 document.addEventListener("click",function(e){var a=e.target.closest("[data-add]"),r=e.target.closest("[data-rm]");
   if(a){S.pos=S.pos||[];S.pos.push({id:uid(),t:a.dataset.add,s:0,r:0,y:PT[a.dataset.add][1]});S.demo=0;save();posUI();update();var i=document.querySelector("#pos .blk:last-child input");if(i)i.focus()}
   else if(r){S.pos=(S.pos||[]).filter(function(x){return x.id!==r.dataset.rm});save();posUI();update()}});
+var TS=[
+{s:".hero",t:"Hier siehst du dein Ergebnis: einen Score von 0 bis 100, dein Einkommen im Alter und die Lücke. Es ändert sich live, sobald du etwas eingibst."},
+{s:"#age",c:".f",t:"Dein Alter heute."},
+{s:"#ret",c:".f",t:"Das Alter, in dem du in Rente gehen möchtest, zum Beispiel 67."},
+{s:"#wish",c:".f",t:"Wie viel Geld soll dir pro Monat in der Rente nach Steuern bleiben, in heutigen Euro? Faustregel: etwa 70 bis 80 % deines Nettoeinkommens."},
+{s:"#inc",c:".f",t:"Optional: dein heutiges Nettoeinkommen. Daraus berechnet die App deine Sparquote."},
+{s:"#gv",c:".row",t:"Deine Renten pro Monat, brutto: gesetzliche Rente aus der Renteninformation, Betriebs- und Privatrente aus der Standmitteilung. Dazu weitere Einkünfte wie Miete."},
+{s:"#etf",c:".f",t:"Wert deiner ETFs und Fonds heute. Direkt daneben und darunter: monatliche Sparrate, Anlageart und Fondskosten."},
+{s:"#et",c:".f",t:"Die Anlageart legt eine Modell-Rendite fest. Du kannst Rendite und Kosten jederzeit selbst ändern."},
+{s:"#immo",c:".f",t:"Immobilie: Wert und offener Kredit. Es zählt das Nettovermögen. Mit dem Haken weiter unten kannst du sie im Alter verwerten."},
+{s:"#padd",t:"Weitere Geldanlagen: Tagesgeld, Sparbuch, Festgeld, Altersvorsorgedepot und mehr. Tippe auf eine Art und trage Betrag, Sparrate und Rendite ein."},
+{s:"#se",c:".sl",t:"Was wäre wenn? Teste, wie sich mehr Sparen oder ein späterer Rentenbeginn auswirkt."},
+{s:"#ch",t:"Dein Kapital über die Jahre. Der Schatten zeigt, wie stark die Rendite das Ergebnis verändern kann."},
+{s:".hb",t:"Hier: Beispiel laden, alles leeren, Hell oder Dunkel, Tutorial und Hilfe. Deine Eingaben bleiben auf deinem Gerät."}];
+var ti=-1,tr=null,tt=null;
+function tEl(s){var e=document.querySelector(s.s);return e&&s.c?e.closest(s.c):e}
+function tPlace(){var e=tEl(TS[ti]);if(!e)return;var r=e.getBoundingClientRect(),vw=document.documentElement.clientWidth,vh=window.innerHeight,p=6;
+  tr.style.left=(r.left-p)+"px";tr.style.top=(r.top-p)+"px";tr.style.width=(r.width+2*p)+"px";tr.style.height=(r.height+2*p)+"px";
+  var bw=tt.offsetWidth,bh=tt.offsetHeight,left=Math.max(12,Math.min(r.left+r.width/2-bw/2,vw-bw-12)),top,cls;
+  if(vh-r.bottom-p>=bh+18){top=r.bottom+p+12;cls="b"}else if(r.top-p>=bh+18){top=r.top-p-12-bh;cls="a"}else{top=vh-bh-12;cls="n"}
+  tt.className=cls;tt.style.left=left+"px";tt.style.top=top+"px";tt.style.setProperty("--ax",Math.max(22,Math.min(r.left+r.width/2-left,bw-22))+"px")}
+function tShow(i){ti=i;var s=TS[i],e=tEl(s),n=TS.length;
+  tt.innerHTML='<div class="tn">Schritt '+(i+1)+' von '+n+'</div><p>'+s.t+'</p><div class="tb"><button class="btn" type="button" data-a="x">Beenden</button><span style="display:flex;gap:8px">'+(i>0?'<button class="btn" type="button" data-a="p">Zurück</button>':'')+'<button class="btn p" type="button" data-a="n">'+(i<n-1?'Weiter':'Fertig')+'</button></span></div>';
+  e.scrollIntoView({block:e.getBoundingClientRect().height>window.innerHeight*.5?"start":"center"});
+  tPlace();var b=tt.querySelector(".p");if(b)b.focus({preventScroll:true})}
+function tKey(e){if(e.key==="Escape")tEnd();else if(e.key==="ArrowRight"&&ti<TS.length-1)tShow(ti+1);else if(e.key==="ArrowLeft"&&ti>0)tShow(ti-1)}
+function tEnd(){if(tr)tr.remove();if(tt)tt.remove();tr=tt=null;ti=-1;document.removeEventListener("keydown",tKey);window.removeEventListener("resize",tPlace)}
+function tStart(){if(tt)tEnd();tr=document.createElement("div");tr.id="tr";tt=document.createElement("div");tt.id="tt";tt.setAttribute("role","dialog");tt.setAttribute("aria-label","Tutorial");
+  tt.onclick=function(e){var a=e.target.dataset.a;if(a==="x")tEnd();else if(a==="p"&&ti>0)tShow(ti-1);else if(a==="n"){if(ti<TS.length-1)tShow(ti+1);else tEnd()}};
+  document.body.appendChild(tr);document.body.appendChild(tt);document.addEventListener("keydown",tKey);window.addEventListener("resize",tPlace);tShow(0)}
+$("#bw").onclick=tStart;
 fill();update();
 if(!seen)splash();
 })();
