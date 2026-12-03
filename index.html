@@ -90,6 +90,16 @@ details ul{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--ink2);dis
 #tt.b::after{top:-8px;border-right:0;border-bottom:0}
 #tt.a::after{bottom:-8px;border-left:0;border-top:0}
 #tt.n::after{display:none}
+.rwt{width:100%;border-collapse:collapse;font-size:12.5px;min-width:520px}
+.rwt th{text-align:left;color:var(--acc);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+.rwt td{padding:6px 8px;border-top:1px solid var(--line);vertical-align:top;color:var(--ink2)}
+.rwt td:nth-child(2){color:var(--ink);font-weight:600}
+.rwt a{color:var(--acc)}
+.rwr{padding:8px 0;border-top:1px solid var(--line)}
+.rwr .rl{font-size:12.5px;color:var(--ink2)}
+.rwr .rv{font-size:14.5px;color:var(--ink)}
+.rwr .rv span{color:var(--ink2);font-size:12.5px}
+.rwr .rs{font-size:12.5px}.rwr .rs a{color:var(--acc)}
 .demo{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn);font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px}
 .hb{display:flex;gap:6px;flex-wrap:wrap}
 .ta{width:100%;min-height:84px;font:12px/1.4 ui-monospace,Consolas,monospace;color:var(--ink);background:var(--in);border:1px solid var(--line);border-radius:9px;padding:8px}
@@ -195,6 +205,7 @@ footer{max-width:1000px;margin:16px auto 0;font-size:12px;color:var(--ink2)}
   <div class="f"><label for="abz">Abzug Steuern &amp; Sozialabgaben</label><div class="w"><input id="abz" data-k="abz" inputmode="decimal"><span>%</span></div></div>
   <div class="f"><label for="plan">Auszahlung bis Alter</label><div class="w"><input id="plan" data-k="plan" inputmode="numeric"><span>J.</span></div></div>
 </div>
+<div style="margin-top:12px"><b style="font-size:14px">Richtwerte (Stand: Dezember 2026)</b><div style="overflow-x:auto;margin-top:6px" id="rw"></div><button class="btn p" id="rwb" type="button" style="margin-top:8px">Richtwerte übernehmen</button> <span class="hint">setzt Inflation, Planungsalter und Sparzinsen auf diese Werte</span></div>
 <ul>
   <li>Ergebnisse in heutiger Kaufkraft. Das Kapital wird bis zum Planungsalter gleichmäßig aufgebraucht (3 % Rendite in der Rentenphase).</li>
   <li>Weitere Geldanlagen wachsen mit der eingetragenen Rendite (Vorschläge sind Modellannahmen). Altersvorsorgedepot: Zulage 50 % auf die ersten 360 € und 25 % bis 1.800 € Jahresbeitrag, ohne Kinderzulage und Steuervorteil (Stand Nov. 2026).</li>
@@ -214,17 +225,18 @@ footer{max-width:1000px;margin:16px auto 0;font-size:12px;color:var(--ink2)}
 <details><summary>Was bedeutet der Score?</summary><p>Er zeigt, wie viel deines gewünschten Einkommens in der Rente gedeckt ist. 100 heißt voll gedeckt. Grün ab 90, Gelb ab 60, darunter Rot.</p></details>
 <details><summary>Warum „heutige Kaufkraft“?</summary><p>Alle Beträge sind in heutigen Euro angegeben, die Inflation (Annahme: 2 % pro Jahr) ist herausgerechnet. So kannst du sie direkt mit deinem heutigen gewünschten Einkommen vergleichen.</p></details>
 <details><summary>Wie genau ist die Rechnung?</summary><p>Es ist eine Modellrechnung. Rendite und Inflation sind Annahmen, die du unter „Annahmen“ ändern kannst. Steuern und Sozialabgaben sind nur als einstellbarer Pauschalabzug berücksichtigt, Fondskosten schon. Sie zeigt Größenordnungen, keine Prognose.</p></details>
+<details><summary>Woher kommen die Werte?</summary><p>Es gibt keine Anbindung an Banken, Behörden oder Datenbanken. Alle Beträge kommen von dir, zum Beispiel aus Renteninformation und Standmitteilung. Dazu rechnet die App mit Modellannahmen. Unter „Annahmen“ findest du Richtwerte mit Quelle und Stand (EZB, Bundesbank, Destatis), du kannst alles ändern: Inflation 2 %, Rendite je Anlageart, Abzug für Steuern und Sozialabgaben 15 %, Auszahlung bis 90. Fest eingebaut sind 3 % Rendite in der Rentenphase und die gesetzlichen Regeln: 0,3 % Abschlag je Monat vor dem Regelalter, 0,5 % Zuschlag je Monat danach, Zulagen beim Altersvorsorgedepot.</p></details>
 <details><summary>Wo werden meine Daten gespeichert?</summary><p>Nur im Browser auf diesem Gerät. Es gibt keinen Server und nichts wird übertragen. Für einen Gerätewechsel nutze „Daten sichern“ ganz unten.</p></details>
 <details><summary>Was ist das Altersvorsorgedepot?</summary><p>Ein staatlich gefördertes Depot für die private Altersvorsorge, das ab 1. Januar 2027 neue Riester-Verträge ersetzen soll. Der Staat legt auf deine Einzahlungen eine Zulage obendrauf (bis zu 540 € im Jahr). Der RentenKompass rechnet sie vereinfacht ein, ohne Kinderzulage und Steuervorteile. Bestehende Riester-Verträge trägst du als „Private Rente“ ein.</p></details>
 <details><summary>Ist das eine Anlageberatung?</summary><p>Nein. Der RentenKompass gibt Orientierung, keine Beratung. Für konkrete Entscheidungen hilft z. B. die Verbraucherzentrale oder eine Rentenberatung.</p></details>
 </dialog>
-<footer>RentenKompass · Prototyp Version 12 · Marketing-Seminar WiSe 2026/27 · Eingaben bleiben in deinem Browser.</footer>
+<footer>RentenKompass · Prototyp Version 14 · Marketing-Seminar WiSe 2026/27 · Eingaben bleiben in deinem Browser.</footer>
 
 <script>
 (function(){
 "use strict";
 var KEY="rk4",PAY=0.03,SPR=2,PLAN=90;
-var PT={avd:["Altersvorsorgedepot",5,"--c1"],tagesgeld:["Tagesgeld",2,"--c2"],sparbuch:["Sparbuch",0.5,"--c2"],festgeld:["Festgeld",2.5,"--c2"],anleihen:["Anleihen",2.5,"--c4"],aktien:["Einzelaktien",6,"--c1"],bargeld:["Girokonto / Bargeld",0,"--c3"],sonst:["Sonstiges",3,"--c5"]};
+var PT={avd:["Altersvorsorgedepot",5,"--c1"],tagesgeld:["Tagesgeld",2,"--c2"],sparbuch:["Sparbuch",0.76,"--c2"],festgeld:["Festgeld",2.4,"--c2"],anleihen:["Anleihen",2.5,"--c4"],aktien:["Einzelaktien",6,"--c1"],bargeld:["Girokonto / Bargeld",0.5,"--c3"],sonst:["Sonstiges",3,"--c5"]};
 var uid=function(){return"p"+Math.random().toString(36).slice(2,7)};
 var sample=function(){return{age:25,ret:67,wish:3600,inc:2000,gv:1200,bav:300,priv:200,etf:35000,spar:14500,immo:200000,kred:165000,rate:250,infl:2,rend:6,et:"welt",cost:0.2,abz:15,plan:90,oth:0,pos:[{id:"b1",t:"tagesgeld",s:14500,r:0,y:2}],demo:1,ui:0,ex:0,sr:null}};
 var blank=function(){return{age:0,ret:0,wish:0,inc:0,gv:0,bav:0,priv:0,etf:0,spar:0,immo:0,kred:0,rate:0,infl:2,rend:6,et:"welt",cost:0.2,abz:15,plan:90,oth:0,pos:[],ui:0,ex:0,sr:null}};
@@ -241,7 +253,7 @@ var num=function(s){s=String(s==null?"":s).trim().replace(/\s|€|%/g,"");if(s.i
 var show=function(v){return v?String(v).replace(".",","):""};
 var cl=function(v,a,b){return Math.min(b,Math.max(a,v))};
 function fv(st,r,pct,y){var q=pct/100,rm=Math.pow(1+q,1/12)-1,m=y*12;return st*Math.pow(1+q,y)+(rm===0?r*m:r*(Math.pow(1+rm,m)-1)/rm)}
-function stat(ret){var m=(ret-67)*12;return m<0?1+0.003*m:1+0.005*m}
+function stat(ret){var m=(ret-67)*12;return m<0?Math.max(0.856,1+0.003*m):1+0.005*m}
 function calc(ret,ex,dr){
   var n=Math.max(0,ret-S.age),i=S.infl/100,defl=Math.pow(1+i,n),N=Math.max(12,(PLAN-ret)*12);
   var rr=(1+PAY)/(1+i)-1,rm=Math.pow(1+rr,1/12)-1,ann=rm===0?N:(1-Math.pow(1+rm,-N))/rm;
@@ -401,6 +413,20 @@ function tStart(){if(tt)tEnd();tr=document.createElement("div");tr.id="tr";tt=do
   tt.onclick=function(e){var a=e.target.dataset.a;if(a==="x")tEnd();else if(a==="p"&&ti>0)tShow(ti-1);else if(a==="n"){if(ti<TS.length-1)tShow(ti+1);else tEnd()}};
   document.body.appendChild(tr);document.body.appendChild(tt);document.addEventListener("keydown",tKey);window.addEventListener("resize",tPlace);tShow(0)}
 $("#bw").onclick=tStart;
+var RW=[
+["Inflation, langfristig","2 %","Ziel, mittelfristig","EZB, Strategie 2025","https://www.ecb.europa.eu/mopo/strategy/strategy-review/ecb.strategyreview202506_strategy_statement.de.html"],
+["Inflation aktuell","Euroraum 3,7 %, Deutschland 2,6 %","Nov. 2026","Eurostat, Destatis (laut Medien, im Original prüfen)","https://www.cash.ch/news/top-news/inflation-in-osterreich-sinkt-weiter-unter-euroraum-schnitt-989504"],
+["Sparbuch (Spareinlagen bis 3 Monate Kündigung)","0,76 %","Sept. 2026","Bundesbank-Zinsstatistik (laut netz-trends.de, prüfen)","https://www.netz-trends.de/sparzinsen-bundesbank-september-2026/"],
+["Festgeld (Laufzeit bis 1 Jahr)","2,39 %","Sept. 2026","Bundesbank-Zinsstatistik (laut netz-trends.de, prüfen)","https://www.netz-trends.de/sparzinsen-bundesbank-september-2026/"],
+["Täglich fällig (inkl. Girokonten, daher niedrig)","0,52 %","Sept. 2026","Bundesbank-Zinsstatistik (laut netz-trends.de, prüfen)","https://www.netz-trends.de/sparzinsen-bundesbank-september-2026/"],
+["Euroraum zum Vergleich: täglich fällig, 3 Monate, Laufzeit","0,28 %, 1,18 %, 2,14 %","Juli 2026","EZB, MFI-Zinsstatistik","https://www.ecb.europa.eu/press/pdf/mfi/ecb.mir260902~d54675e442.de.pdf"],
+["Lebenserwartung mit 65","Männer 18,2, Frauen 21,2 weitere Jahre","2025","Statistisches Bundesamt","https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/07/PD26_236_12621.html"],
+["Abschlag, Zuschlag bei Rentenbeginn","0,3 %, 0,5 % je Monat","gesetzlich","Deutsche Rentenversicherung","https://www.deutsche-rentenversicherung.de/DRV/DE/Rente/Kurz-vor-der-Rente/Wann-kann-ich-in-Rente-gehen/wann-kann-ich-in-rente-gehen_node.html"],
+["Altersvorsorgedepot, Zulage","bis 540 € im Jahr","ab 2027","ING-Ratgeber (Gesetzestext prüfen)","https://www.ing.de/wissen/altersvorsorgedepot/"],
+["Tagesgeld-Angebote, Aktien, ETFs","Modellannahme","–","keine amtliche Quelle",""]];
+var rwH=function(){return '<table class="rwt"><tr><th>Wert</th><th>Richtwert</th><th>Stand</th><th>Quelle</th></tr>'+RW.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+(r[4]?'<a href="'+r[4]+'" target="_blank" rel="noopener noreferrer">'+r[3]+'</a>':r[3])+'</td></tr>'}).join("")+'</table>'};
+$("#rw").innerHTML=RW.map(function(r){return '<div class="rwr"><div class="rl">'+r[0]+'</div><div class="rv"><b>'+r[1]+'</b> <span>· '+r[2]+'</span></div><div class="rs">'+(r[4]?'<a href="'+r[4]+'" target="_blank" rel="noopener noreferrer">'+r[3]+'</a>':r[3])+'</div></div>'}).join("");
+$("#rwb").onclick=function(){S.infl=2;S.plan=90;var m={sparbuch:0.76,festgeld:2.4,bargeld:0.5};(S.pos||[]).forEach(function(p){if(m[p.t]!=null)p.y=m[p.t]});S.demo=0;save();fill();update()};
 fill();update();
 if(!seen)splash();
 })();
