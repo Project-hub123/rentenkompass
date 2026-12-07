@@ -17,6 +17,7 @@ color-scheme:dark light;box-sizing:border-box;padding-top:env(safe-area-inset-to
 @media (prefers-color-scheme:light){:root{--bg:#eef2f6;--hd:#fff;--card:#fff;--in:#f1f5f9;--line:#d5dde6;--ink:#10202b;--ink2:#51606e;--acc:#0b7d68;--good:#0f7a2e;--warn:#a96d00;--crit:#b8322f}}
 :root[data-theme="dark"]{--bg:#101827;--hd:#172438;--card:#1b293d;--in:#111d2e;--line:#2b3b50;--ink:#f1f5f9;--ink2:#a9b7c9;--acc:#45d6b5;--good:#34d399;--warn:#fbbf24;--crit:#f87171;color-scheme:dark}
 :root[data-theme="light"]{--bg:#eef2f6;--hd:#fff;--card:#fff;--in:#f1f5f9;--line:#d5dde6;--ink:#10202b;--ink2:#51606e;--acc:#0b7d68;--good:#0f7a2e;--warn:#a96d00;--crit:#b8322f;color-scheme:light}
+:root{--d1:#38bdf8;--d2:#34d399;--d3:#fbbf24;--d4:#a78bfa;--d5:#fb7185;--d6:#fb923c;--d7:#22d3ee;--d8:#a3e635;--d9:#e879f9;--d10:#94a3b8}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;padding:0 max(14px,env(safe-area-inset-right,0px)) 40px max(14px,env(safe-area-inset-left,0px))}
@@ -230,7 +231,7 @@ footer{max-width:1000px;margin:16px auto 0;font-size:12px;color:var(--ink2)}
 <details><summary>Was ist das Altersvorsorgedepot?</summary><p>Ein staatlich gefördertes Depot für die private Altersvorsorge, das ab 1. Januar 2027 neue Riester-Verträge ersetzen soll. Der Staat legt auf deine Einzahlungen eine Zulage obendrauf (bis zu 540 € im Jahr). Der RentenKompass rechnet sie vereinfacht ein, ohne Kinderzulage und Steuervorteile. Bestehende Riester-Verträge trägst du als „Private Rente“ ein.</p></details>
 <details><summary>Ist das eine Anlageberatung?</summary><p>Nein. Der RentenKompass gibt Orientierung, keine Beratung. Für konkrete Entscheidungen hilft z. B. die Verbraucherzentrale oder eine Rentenberatung.</p></details>
 </dialog>
-<footer>RentenKompass · Prototyp Version 14 · Marketing-Seminar WiSe 2026/27 · Eingaben bleiben in deinem Browser.</footer>
+<footer>RentenKompass · Prototyp Version 15 · Marketing-Seminar WiSe 2026/27 · Eingaben bleiben in deinem Browser.</footer>
 
 <script>
 (function(){
@@ -238,7 +239,7 @@ footer{max-width:1000px;margin:16px auto 0;font-size:12px;color:var(--ink2)}
 var KEY="rk4",PAY=0.03,SPR=2,PLAN=90;
 var PT={avd:["Altersvorsorgedepot",5,"--c1"],tagesgeld:["Tagesgeld",2,"--c2"],sparbuch:["Sparbuch",0.76,"--c2"],festgeld:["Festgeld",2.4,"--c2"],anleihen:["Anleihen",2.5,"--c4"],aktien:["Einzelaktien",6,"--c1"],bargeld:["Girokonto / Bargeld",0.5,"--c3"],sonst:["Sonstiges",3,"--c5"]};
 var uid=function(){return"p"+Math.random().toString(36).slice(2,7)};
-var sample=function(){return{age:25,ret:67,wish:3600,inc:2000,gv:1200,bav:300,priv:200,etf:35000,spar:14500,immo:200000,kred:165000,rate:250,infl:2,rend:6,et:"welt",cost:0.2,abz:15,plan:90,oth:0,pos:[{id:"b1",t:"tagesgeld",s:14500,r:0,y:2}],demo:1,ui:0,ex:0,sr:null}};
+var sample=function(){return{age:26,ret:67,wish:2000,inc:2000,gv:1180,bav:210,priv:0,etf:8000,spar:0,immo:0,kred:0,rate:150,infl:2,rend:6,et:"welt",cost:0.2,abz:15,plan:90,oth:0,pos:[{id:"b1",t:"tagesgeld",s:5000,r:0,y:2}],demo:1,ui:0,ex:0,sr:null}};
 var blank=function(){return{age:0,ret:0,wish:0,inc:0,gv:0,bav:0,priv:0,etf:0,spar:0,immo:0,kred:0,rate:0,infl:2,rend:6,et:"welt",cost:0.2,abz:15,plan:90,oth:0,pos:[],ui:0,ex:0,sr:null}};
 var S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(x){S=null}
 if(!S||typeof S.age!=="number")S=sample();
@@ -331,7 +332,7 @@ function update(){
   $("#cmp").innerHTML='<div>Einkommen<b>'+eur(b.tot)+'</b>'+d(a.tot,b.tot)+'</div><div>'+(b.gap>0.5?"Lücke":"Puffer")+'<b>'+eur(Math.abs(b.gap))+'</b>'+(diff?"vorher "+(a.gap>0.5?eur(a.gap):"–"):"")+'</div><div>Score<b>'+(b.w>0?b.score:"–")+'</b>'+(diff?"vorher "+a.score:"")+'</div>';
   $("#vn").textContent=eur(b.capNom);$("#vk").textContent=eur(b.capReal);
   $("#quote").textContent=S.inc>0&&S.rate>=0?"Sparquote: "+(S.rate/S.inc*100).toLocaleString("de-DE",{maximumFractionDigits:1})+" % deines Nettoeinkommens"+(ok?" · noch "+(ret-S.age)+" Jahre bis zur Rente":""):"";
-  var im=Math.max(0,S.immo-S.kred),parts=[["ETFs und Fonds",S.etf,"--c1"],["Weitere Anlagen",(S.pos||[]).reduce(function(a,p){return a+(p.s||0)},0),"--c2"],["Immobilie (netto)",im,"--c3"]],T=parts.reduce(function(s,x){return s+x[1]},0);
+  var im=Math.max(0,S.immo-S.kred),parts=[["ETFs und Fonds",S.etf]].concat((S.pos||[]).map(function(p){var t=PT[p.t]||PT.sonst;return[t[0],p.s||0]}),[["Immobilie (netto)",im]]).map(function(x,i){return[x[0],x[1],"--d"+(i%10+1)]}).filter(function(x){return x[1]>0}),T=parts.reduce(function(s,x){return s+x[1]},0);
   var C=2*Math.PI*42,acc2=0,cnt=parts.filter(function(x){return x[1]>0}).length,sg2="";
   parts.forEach(function(x){if(x[1]<=0||T<=0)return;var l=x[1]/T*C,gp=cnt>1?2.5:0;sg2+='<circle cx="60" cy="60" r="42" fill="none" stroke="var('+x[2]+')" stroke-width="16" stroke-dasharray="'+Math.max(0,l-gp)+' '+C+'" stroke-dashoffset="'+(-acc2)+'"><title>'+x[0]+': '+eur(x[1])+'</title></circle>';acc2+=l});
   var te=eur(T);
