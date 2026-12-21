@@ -231,13 +231,13 @@ footer{max-width:1000px;margin:16px auto 0;font-size:12px;color:var(--ink2)}
 <details><summary>Was ist das Altersvorsorgedepot?</summary><p>Ein staatlich gefördertes Depot für die private Altersvorsorge, das ab 1. Januar 2027 neue Riester-Verträge ersetzen soll. Der Staat legt auf deine Einzahlungen eine Zulage obendrauf (bis zu 540 € im Jahr). Der RentenKompass rechnet sie vereinfacht ein, ohne Kinderzulage und Steuervorteile. Bestehende Riester-Verträge trägst du als „Private Rente“ ein.</p></details>
 <details><summary>Ist das eine Anlageberatung?</summary><p>Nein. Der RentenKompass gibt Orientierung, keine Beratung. Für konkrete Entscheidungen hilft z. B. die Verbraucherzentrale oder eine Rentenberatung.</p></details>
 </dialog>
-<footer>RentenKompass · Prototyp Version 15 · Marketing-Seminar WiSe 2026/27 · Eingaben bleiben in deinem Browser.</footer>
+<footer>RentenKompass · Prototyp Version 16 · Marketing-Seminar WiSe 2026/27 · Eingaben bleiben in deinem Browser.</footer>
 
 <script>
 (function(){
 "use strict";
 var KEY="rk4",PAY=0.03,SPR=2,PLAN=90;
-var PT={avd:["Altersvorsorgedepot",5,"--c1"],tagesgeld:["Tagesgeld",2,"--c2"],sparbuch:["Sparbuch",0.76,"--c2"],festgeld:["Festgeld",2.4,"--c2"],anleihen:["Anleihen",2.5,"--c4"],aktien:["Einzelaktien",6,"--c1"],bargeld:["Girokonto / Bargeld",0.5,"--c3"],sonst:["Sonstiges",3,"--c5"]};
+var PT={avd:["Altersvorsorgedepot",5,"--c1"],tagesgeld:["Tagesgeld",2,"--c2"],sparbuch:["Sparbuch",0.78,"--c2"],festgeld:["Festgeld",2.54,"--c2"],anleihen:["Anleihen",2.5,"--c4"],aktien:["Einzelaktien",6,"--c1"],bargeld:["Girokonto / Bargeld",0.54,"--c3"],sonst:["Sonstiges",3,"--c5"]};
 var uid=function(){return"p"+Math.random().toString(36).slice(2,7)};
 var sample=function(){return{age:26,ret:67,wish:2000,inc:2000,gv:1180,bav:210,priv:0,etf:8000,spar:0,immo:0,kred:0,rate:150,infl:2,rend:6,et:"welt",cost:0.2,abz:15,plan:90,oth:0,pos:[{id:"b1",t:"tagesgeld",s:5000,r:0,y:2}],demo:1,ui:0,ex:0,sr:null}};
 var blank=function(){return{age:0,ret:0,wish:0,inc:0,gv:0,bav:0,priv:0,etf:0,spar:0,immo:0,kred:0,rate:0,infl:2,rend:6,et:"welt",cost:0.2,abz:15,plan:90,oth:0,pos:[],ui:0,ex:0,sr:null}};
@@ -416,18 +416,19 @@ function tStart(){if(tt)tEnd();tr=document.createElement("div");tr.id="tr";tt=do
 $("#bw").onclick=tStart;
 var RW=[
 ["Inflation, langfristig","2 %","Ziel, mittelfristig","EZB, Strategie 2025","https://www.ecb.europa.eu/mopo/strategy/strategy-review/ecb.strategyreview202506_strategy_statement.de.html"],
-["Inflation aktuell","Euroraum 3,7 %, Deutschland 2,6 %","Nov. 2026","Eurostat, Destatis (laut Medien, im Original prüfen)","https://www.cash.ch/news/top-news/inflation-in-osterreich-sinkt-weiter-unter-euroraum-schnitt-989504"],
-["Sparbuch (Spareinlagen bis 3 Monate Kündigung)","0,76 %","Sept. 2026","Bundesbank-Zinsstatistik (laut netz-trends.de, prüfen)","https://www.netz-trends.de/sparzinsen-bundesbank-september-2026/"],
-["Festgeld (Laufzeit bis 1 Jahr)","2,39 %","Sept. 2026","Bundesbank-Zinsstatistik (laut netz-trends.de, prüfen)","https://www.netz-trends.de/sparzinsen-bundesbank-september-2026/"],
-["Täglich fällig (inkl. Girokonten, daher niedrig)","0,52 %","Sept. 2026","Bundesbank-Zinsstatistik (laut netz-trends.de, prüfen)","https://www.netz-trends.de/sparzinsen-bundesbank-september-2026/"],
-["Euroraum zum Vergleich: täglich fällig, 3 Monate, Laufzeit","0,28 %, 1,18 %, 2,14 %","Juli 2026","EZB, MFI-Zinsstatistik","https://www.ecb.europa.eu/press/pdf/mfi/ecb.mir260902~d54675e442.de.pdf"],
+["Inflation aktuell, Deutschland","2,6 %","Nov. 2026","Statistisches Bundesamt, Pressemitteilung vom 10.12.2026","https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_429_611.html"],
+["Inflation aktuell, Euroraum","3,7 %","Nov. 2026","Eurostat, Euro indicators vom 17.12.2026","https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-17122026-ap"],
+["Sparbuch (Einlagen mit Kündigungsfrist bis 3 Monate)","0,78 %","Okt. 2026","Deutsche Bundesbank, MFI-Zinsstatistik, Stand 02.12.2026","https://www.bundesbank.de/de/statistiken/geld-und-kapitalmaerkte/zinssaetze-und-renditen/mfi-zinsstatistik-bestaende-neugeschaeft--650658"],
+["Festgeld (Laufzeit bis 1 Jahr)","2,54 %","Okt. 2026","Deutsche Bundesbank, MFI-Zinsstatistik, Stand 02.12.2026","https://www.bundesbank.de/de/statistiken/geld-und-kapitalmaerkte/zinssaetze-und-renditen/mfi-zinsstatistik-bestaende-neugeschaeft--650658"],
+["Täglich fällig (inkl. Girokonten, daher niedrig)","0,54 %","Okt. 2026","Deutsche Bundesbank, MFI-Zinsstatistik, Stand 02.12.2026","https://www.bundesbank.de/de/statistiken/geld-und-kapitalmaerkte/zinssaetze-und-renditen/mfi-zinsstatistik-bestaende-neugeschaeft--650658"],
+["Euroraum zum Vergleich: täglich fällig, 3 Monate Kündigung, Laufzeit","0,32 %, 1,28 %, 2,53 %","Okt. 2026","EZB, MFI-Zinsstatistik, Pressemitteilung vom 2.12.2026","https://www.bundesbank.de/resource/blob/959144/0aff687bb5b7d3184ffa6ec85119ee27/472B63F073F071307366337C94F8C870/2026-12-02-mfi-zinsstatistik-download.pdf"],
 ["Lebenserwartung mit 65","Männer 18,2, Frauen 21,2 weitere Jahre","2025","Statistisches Bundesamt","https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/07/PD26_236_12621.html"],
 ["Abschlag, Zuschlag bei Rentenbeginn","0,3 %, 0,5 % je Monat","gesetzlich","Deutsche Rentenversicherung","https://www.deutsche-rentenversicherung.de/DRV/DE/Rente/Kurz-vor-der-Rente/Wann-kann-ich-in-Rente-gehen/wann-kann-ich-in-rente-gehen_node.html"],
-["Altersvorsorgedepot, Zulage","bis 540 € im Jahr","ab 2027","ING-Ratgeber (Gesetzestext prüfen)","https://www.ing.de/wissen/altersvorsorgedepot/"],
+["Altersvorsorgedepot, Grundzulage","50 % bis 360 €, 25 % bis 1.800 €, höchstens 540 € im Jahr","ab 1.1.2027","Altersvorsorgereformgesetz, BGBl. 2026 I Nr. 156, § 84 EStG","https://www.recht.bund.de/bgbl/1/2026/156/regelungstext.pdf?__blob=publicationFile"],
 ["Tagesgeld-Angebote, Aktien, ETFs","Modellannahme","–","keine amtliche Quelle",""]];
 var rwH=function(){return '<table class="rwt"><tr><th>Wert</th><th>Richtwert</th><th>Stand</th><th>Quelle</th></tr>'+RW.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+(r[4]?'<a href="'+r[4]+'" target="_blank" rel="noopener noreferrer">'+r[3]+'</a>':r[3])+'</td></tr>'}).join("")+'</table>'};
 $("#rw").innerHTML=RW.map(function(r){return '<div class="rwr"><div class="rl">'+r[0]+'</div><div class="rv"><b>'+r[1]+'</b> <span>· '+r[2]+'</span></div><div class="rs">'+(r[4]?'<a href="'+r[4]+'" target="_blank" rel="noopener noreferrer">'+r[3]+'</a>':r[3])+'</div></div>'}).join("");
-$("#rwb").onclick=function(){S.infl=2;S.plan=90;var m={sparbuch:0.76,festgeld:2.4,bargeld:0.5};(S.pos||[]).forEach(function(p){if(m[p.t]!=null)p.y=m[p.t]});S.demo=0;save();fill();update()};
+$("#rwb").onclick=function(){S.infl=2;S.plan=90;var m={sparbuch:0.78,festgeld:2.54,bargeld:0.54};(S.pos||[]).forEach(function(p){if(m[p.t]!=null)p.y=m[p.t]});S.demo=0;save();fill();update()};
 fill();update();
 if(!seen)splash();
 })();
